@@ -1,29 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currently In Progress</title>
-
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="Alec Vysotski">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="I build robots that can feel. From Dublin, Ireland.">
+  <meta property="og:image" content="https://alec-vysotski.github.io/images/studio-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <title>Alec Vysotski</title>
+  <meta name="description" content="I'm Alec, from Dublin. I build robots that can feel, a golf app called Pocket Caddy, and a meetup called Young Entrepreneurs Dublin.">
+  <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="three-room.min.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="studio-panel.js"></script>
 </head>
+<body id="room">
+<main>
+  <a class="skip" href="#pages">Skip the 3D Room?</a>
+  <canvas id="studio" aria-label="Alec’s 3D electronics workbench at sunset"></canvas>
+  <header>
+    <a class="brand" href="#me">av<span>.</span></a>
+    <nav aria-label="Navigation">
+      <a href="cv.html">Go to CV</a>
+    </nav>
+  </header>
+  <div class="identity"><h1>Alec Vysotski</h1><p>I build robots that can feel. From Dublin, Ireland.</p></div>
+  <div class="pins">
+    <a class="pin" href="#research" data-dy="0" style="--circle:#80dec2"><svg aria-hidden="true" viewBox="0 0 24 24"><g><path d="M10 3h4v6h-4zM6 8h12v3H6z"/><path class="jaw" d="M5 9H3v7l5 5 2-2-5-5z"/><path class="jaw right" d="M19 9h2v7l-5 5-2-2 5-5z"/></g></svg>Tact AI</a>
+    <a class="pin" href="#golf" data-dy="-.89" style="--circle:#83ca70"><svg aria-hidden="true" viewBox="0 0 24 24"><g><circle cx="12" cy="8" r="6"/><path d="M7 16h10l-4 2-1 4-1-4z"/></g></svg>Pocket Caddy</a>
+    <a class="pin" href="#dublin" data-dy="-1.38" style="--circle:#ffad60"><svg aria-hidden="true" viewBox="0 0 24 24"><g><path d="M3 15V7Q3 4 6 4h8q3 0 3 3v3q0 3-3 3H7zm6 0h6q4 0 4-5h2v10l-4-2h-6q-2 0-2-3z"/></g></svg>YED</a>
+    <a class="pin" href="#clubs" data-dy="-.55" style="--circle:#88bbf7"><svg aria-hidden="true" viewBox="0 0 24 24"><g><rect x="4" y="6" width="16" height="10" rx="3"/><path d="M12 6V3" stroke-width="2"/><circle cx="7" cy="20" r="2"/><circle cx="17" cy="20" r="2"/><path d="M8 10v2m8-2v2" stroke="var(--circle)" stroke-width="2"/></g></svg>Things I’ve built</a>
+    <a class="pin" href="#basketball" data-dy="-.72" style="--circle:#fc723a"><svg aria-hidden="true" viewBox="0 0 24 24"><g><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5q6 7 0 14M18 5q-6 7 0 14" fill="none" stroke="var(--circle)" stroke-width="1.4"/></g></svg>Basketball</a>
+    <a class="pin" href="#me" style="--circle:#ffda62"><svg aria-hidden="true" viewBox="0 0 24 24"><g><path d="M6 14 3 11q-2-2-3 0l6 8c5 6 14 2 14-4V8q-1-3-2 0v5h-1V5q-1-3-2 0v7h-1V3q-1-3-2 0v9h-1V5q-1-3-2 0v9z" transform="rotate(-22 12 12)"/></g></svg>About me</a>
+  </div>
+  <div class="guide"><span>Hover for stories. Click to zoom in. Or just scroll.</span><span>Tap things to explore. Or just scroll.</span></div>
+  <div class="fallback"><a href="cv.html">CV</a> · <a href="#directory">View all topics ↗</a></div>
+</main>
+<div id="pages" tabindex="-1">
+  <nav class="plain-nav" aria-label="Navigation">
+    <a href="#room">← Back to 3D Room</a>
+    <a href="cv.html">Go to CV</a>
+  </nav>
+  <section class="page" id="directory" aria-label="Explore the room">
+    <div class="bar"><span>Alec Vysotski</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Explore the room</h2>
+    <div class="directory">
+      <a href="#me">About me</a>
+      <a href="#research">Tact AI</a>
+      <a href="#golf">Pocket Caddy</a>
+      <a href="#dublin">Young Entrepreneurs Dublin</a>
+      <a href="#clubs">Things I’ve built</a>
+      <a href="#basketball">Basketball</a>
+      <a href="#contact">Get in touch</a>
+    </div>
+  </section>
+  <section class="page" id="me" aria-label="About me">
+    <div class="bar"><span>About me</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Hi, I'm Alec</h2>
+    <p>I'm from Dublin, and I'm on a gap year to do robotics research. I work on <a href="#research">Tact AI</a> with my research partner. It's about robots that can feel what they're touching.</p>
+    <figure style="--r:0.750"><img loading="lazy" src="images/young-scientist.webp" alt="Alec at his Young Scientist stand" width="1080" height="1440"><figcaption>Young Scientist 2025</figcaption></figure>
+    <p>I also make a <a href="#golf">golf app</a>, help run a <a href="#dublin">meetup</a> for young people in Dublin who build things, and play <a href="#basketball">basketball</a>.</p>
+    <p>I like taking stuff apart. My GameCube has been in pieces way too many times, and it's still my favourite console.</p>
+    <p>From January to April 2027 I'm at a robotics lab in Darmstadt, Germany.</p>
+    <p>The dog asleep under the desk is Mio. This is him awake.</p>
+    <figure style="--r:0.750"><img loading="lazy" src="images/mio/note.webp" alt="Mio, a fluffy white Samoyed, sitting on a beanbag with his tongue out" width="600" height="800"><figcaption>Mio</figcaption></figure>
+    <a href="#contact">Get in touch ↗</a>
+  </section>
+  <section class="page" id="research" aria-label="Tact AI">
+    <div class="bar"><span>Co-lead researcher</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Tact AI</h2>
+    <button id="play-simulation" hidden>Play simulation</button>
+    <nav class="steps" aria-label="Research chapters">
+      <a href="#simulation">Simulation</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#paper">Paper</a>
+      <a href="#bug">The bug</a>
+      <a href="#next">Next up</a>
+    </nav>
+    <p>This started with a simple question: why aren't robots used more in disaster rescue? I looked into it, and it's mostly because they can't adapt to new places. People can, and I thought part of that was our senses. If you've ever played a VR climbing game, you know how weird it is to grab a ledge and feel nothing. Robots have that all the time.</p>
+    <p>I work on it with <a href="https://conoroneill27.github.io/">my research partner</a>, and this is year three.</p>
+    <figure style="--r:1.333">
+      <img class="photo" loading="lazy" src="images/team.webp" width="1440" height="1080" alt="My research partner and me with a humanoid robot">
+      <figcaption>Two researchers, one robot</figcaption>
+    </figure>
 
-<body>
-  <h1>Currently In Progress</h1>
+    <article id="simulation" class="spread ruled">
+      <div class="label">Year 1 / Simulation</div>
+      <h3>Two AIs learn to walk</h3>
+      <p>This was my first ever research project. We had two humanoid AIs in Unity learning to walk over rough ground. One could only see. The other could see and feel. The one with touch won.</p>
+      <figure style="--r:1.598">
+        <img loading="lazy" src="images/unity.webp" width="1090" height="682" alt="Humanoid agent balancing on procedurally generated rocky terrain in the Unity editor">
+        <figcaption>Teaching our agent to walk</figcaption>
+      </figure>
+      <p>I built the simulator in C# and trained them with PPO, a type of reinforcement learning. My research partner built the virtual sensors.</p>
+      <div class="chart" aria-label="Training steps to convergence">
+        <div>Vision only <strong>10.9M steps</strong></div>
+        <div>Vision + touch <strong>4.9M steps</strong></div>
+      </div>
+      <p>Touch made it <strong>38% better</strong> at crossing rough ground, with <strong>55% fewer training steps</strong>.</p>
+      <p class="award">Young Scientist 2025 · 1st in Senior Group Technology and Meta Special Award<br>SciFest at DCU · Intel Overall Technology Award</p>
+    </article>
+
+    <article id="hardware" class="spread ruled">
+      <div class="label">Year 2 / Hardware</div>
+      <h3>Building a real hand</h3>
+      <p>The judges said it was cool in theory, but would it work in real life? So we built a robot arm and hand. Real touch sensors cost way too much, so we got a €500 grant from Patch and made our own.</p>
+      <div class="build">
+        <figure style="--r:1.333">
+          <img loading="lazy" src="images/hand.webp" width="1065" height="799" alt="Our robotic hand with exposed wires, individual fingers and a 3D-printed arm">
+          <figcaption>From pixels to fingertips</figcaption>
+        </figure>
+        <div class="minis">
+          <figure style="--r:0.750">
+            <img loading="lazy" src="images/workbench.webp" width="1080" height="1440" alt="Parts of the robot arm and electronics spread across my desk">
+            <figcaption>My desk at midnight</figcaption>
+          </figure>
+          <figure style="--r:1.333">
+            <img loading="lazy" src="images/exhibition.webp" width="1440" height="1080" alt="The finished Tact AI arm at our Young Scientist exhibition stand">
+            <figcaption>Back at the fair!</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p>Our first sensor was slug tape from a garden shop. The final one, which I designed, is an 8 mm fingertip sensor that feels pressure, contact, slip and shear. Slip was the interesting one. Pressure only tells you how hard you're squeezing. To know if something is starting to slide, you have to feel for vibrations.</p>
+      <p>Over 300 trials on smooth plastic, rough wood and wet metal, it noticed a slip in <strong>12 ms on average</strong> and got its grip back <strong>over 98%</strong> of the time. Our demo was lifting a paper cup without crushing it.</p>
+      <p class="award">Young Scientist 2026 · 3rd in Senior Group Technology<br>SciFest TU Dublin 2026 · Runner-up, Best Project</p>
+    </article>
+
+    <article id="paper" class="ruled">
+      <div class="label">Year 3 / Paper</div>
+      <h3>Teaching a robot to stop pushing</h3>
+      <p>I took this gap year so I could do it properly. We'd been reading papers by Erik Helmut at TU Darmstadt, who works on robots that hold things by feel. Nothing promised the robot would ease off if a part got stuck, so we wrote a safety controller for that, and a paper about it.</p>
+      <p>Say a robot is sliding a part into a slot and it goes in crooked. The AI keeps pushing. Ours feels it, pulls back, straightens the part and has another go. I trained the AI and led the testing.</p>
+      <figure>
+        <video controls muted playsinline preload="none" width="960" poster="images/tactai-wallpaper-poster.jpg" src="images/tactai-wallpaper.mp4"></video>
+        <figcaption>Left: without Tact AI. Right: with Tact AI.</figcaption>
+      </figure>
+      <table>
+        <caption>Parts inserted, out of 50 simulated tries</caption>
+        <thead>
+          <tr><td></td><th scope="col">Robot knows its grip</th><th scope="col">Part tilted in the grip</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AI with no safety controller</th><td>0</td><td>1</td></tr>
+          <tr><th scope="row">With a wrist force sensor</th><td>44</td><td>0</td></tr>
+          <tr><th scope="row">With touch (ours)</th><td>43</td><td>50</td></tr>
+        </tbody>
+      </table>
+      <p>Every part started off crooked. When the robot knew how it was holding the part, a wrist sensor did just as well as touch. When the part had also tilted in its grip, only touch worked. The AI alone pushed with up to 39 newtons. Ours stayed under 10.</p>
+      <p>This is all in simulation. If the touch sensor is off by one degree, almost nothing goes in, so real sensors are next.</p>
+      <p class="award">SciFest National and Global STEM Fair 2026 · Intel Technology Award</p>
+      <p><a href="https://doi.org/10.5281/zenodo.24842510">Read the preprint</a> &nbsp; <a href="https://github.com/ConorONeill27/TactAI-Research">See the code</a></p>
+      <small>"Tactile Contact-Manifold Safety Filtering for Learned Manipulation Policies", Conor O'Neill and Alexander Vysotski, equal contribution. Preprint, December 2026. Not yet peer reviewed.</small>
+    </article>
+
+    <article id="bug" class="ruled">
+      <div class="label">Year 3 / The bug</div>
+      <h3>The bug that made us look good</h3>
+      <p>For a while our controller looked perfect. It wasn't meant to push with more than 15 newtons, and it stayed under that in 50 out of 50 tests.</p>
+      <p>Every millisecond it solves a small optimisation problem to decide how hard to push. Sometimes the solver gave up. When it did, our code just pulled the arm up with no limit on how hard, and that was what had been keeping the force down.</p>
+      <pre class="diff"><code><span>- u_net_qp[2] = uz_cbf_min</span>
+<b>+ u_net_qp[2] = clip(uz_cbf_min, 0, 15)</b></code></pre>
+      <p>I put a limit on it and ran the same tests again. This time 37 of them went over. So I redesigned the controller until it passed without the bug helping.</p>
+      <div class="bars" role="img" aria-label="Tests that stayed under 15 newtons, out of 50. With the bug: 50. Bug fixed: 13. Redesigned: 50.">
+        <div style="--n:50"><span>With the bug</span><strong>50</strong></div>
+        <div style="--n:13"><span>Bug fixed</span><strong>13</strong></div>
+        <div style="--n:50"><span>Redesigned</span><strong>50</strong></div>
+        <small>Tests under 15 newtons, out of the same 50</small>
+      </div>
+      <p><a href="https://github.com/ConorONeill27/TactAI-Research/commit/4fc3d30#diff-55b6b58a8b729c1546c60e00c21fdbcb885d426e4a13b778e3d303df13d5e0c0">See the commit</a></p>
+    </article>
+
+    <aside id="next" class="next ruled">
+      <div class="label">Jan – Apr 2027 / Next up</div>
+      <h3>IAS Lab, TU Darmstadt</h3>
+      <p>We cold-emailed the lab whose papers we'd been reading. They interviewed us, and we both got a place as visiting student researchers in Prof. Jan Peters' group. The plan is to try our controller on real touch sensors, with Erik Helmut and Cristiana de Farias. I'm learning German too. Slowly.</p>
+    </aside>
+  </section>
+  <section class="page" id="golf" aria-label="Pocket Caddy">
+    <div class="bar"><span>Co-founder &amp; lead app engineer</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Pocket Caddy</h2>
+    <p>I was just starting to play golf, and there were two types of app. One takes a video of your swing and tells you what to fix. The other tells you how far you are from the hole. I thought, why aren't these the same app? A caddy knows your swing and where you usually miss, and uses that to help you pick a shot.</p>
+    <p>So my co-founder and I built one at the Patch Summer Accelerator in 2024. He worked on the swing model and I worked on the app. It was my first real startup. We had six weeks, and then we pitched it to over 100 people on Demo Day.</p>
+    <figure style="--r:1.501">
+      <img loading="lazy" src="images/pocket-caddy.webp" width="1436" height="957" alt="Pocket Caddy on three phones showing drills, swing analysis and a GPS map of the course">
+      <figcaption>From the range to the fairway</figcaption>
+    </figure>
+    <dl>
+      <div><dt>Golfers</dt><dd>1,000+</dd></div>
+      <div><dt>Rounds / month</dt><dd>1,500</dd></div>
+      <div><dt>Courses</dt><dd>20</dd></div>
+    </dl>
+    <p>One day we called in sick so we could test it at a driving range. On the way back we stopped at a restaurant with all our golf gear, and our instructor was sitting there. He just went "lads". It was fine though. He said we could have just told him.</p>
+    <h3 class="ruled">Moving the AI onto the phone</h3>
+    <p>Our biggest problem was cost. The swing analysis ran on a server that cost us around 1k a month, and we didn't even have many users yet. So I sat down and moved it onto the phone.</p>
+    <p>This was very difficult. I got the analysis running in pure JavaScript, so it could run in a browser inside the app. But phones are really strict about what an app can do in the background, probably because of malware, and iOS and Android are strict in different ways. A version would work on one and not the other.</p>
+    <p>Android was easier in the end. iOS needed the user to tap something first, so I made the web page look like a normal screen in our app, with a confirm button. The video being analysed plays just below the bottom of the screen, so technically it's still visible.</p>
+    <p>Now it costs practically nothing to run, and it works with no signal on the course.</p>
+    <p class="thought">The app is React Native and Expo. The video library was being updated while I was using it, so the documentation didn't exist yet and I had to figure it out myself.</p>
+    <p>Golfers email us asking for their course, so we've added ones in England, Ireland, South Africa, Finland and Hungary. Right now it mostly runs in the background while I work on Tact AI, but I'm excited to come back to it.</p>
+  </section>
+  <section class="page" id="dublin" aria-label="Young Entrepreneurs Dublin">
+    <div class="bar"><span>Co-founder</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Young Entrepreneurs Dublin</h2>
+    <p>At a youth programme I met one of the founders of GYES, a society for young entrepreneurs. I loved the idea of a place where people my age who build things could meet, and I couldn't find anything like it in Dublin. So I started one with two friends from the programme, who are now my co-founders.</p>
+    <p>Now it's every month and over <strong>600 people</strong> have joined. We interview a founder, people demo what they're building, and there's pizza.</p>
+    <h3 class="ruled">The first event</h3>
+    <p>Trinity College Dublin gave us a room. People couldn't find it. Halfway through, we had to run to the shop because we had no paper cups.</p>
+    <figure style="--r:1.778">
+      <img loading="lazy" src="images/trinity.webp" width="1440" height="810" alt="Students listening to speakers in a lecture room at Trinity College Dublin">
+      <figcaption>Trinity, first event</figcaption>
+    </figure>
+    <h3 class="ruled">The last email</h3>
+    <p>After that we couldn't use Trinity, because we were inviting the general public onto a campus. We emailed nearly every event space in Dublin and they all said no. We were about to give up.</p>
+    <p>We sent one more email. Eamon from Baseline wrote back, liked the idea and let us try one event there. That turned into a whole year.</p>
+    <p>While we were talking to him, Paddy Cosgrave from Web Summit overheard us and offered to sponsor some of our events. I know how that sounds, but it's true.</p>
+    <figure style="--r:1.333">
+      <img loading="lazy" src="images/baseline.webp" width="1440" height="1080" alt="A full audience facing a spotlit stage and presentation at Baseline">
+      <figcaption>Baseline, event space upgraded!</figcaption>
+    </figure>
+    <p>Patch sponsors us too. I look after a lot of the sponsor and venue stuff.</p>
+  </section>
+  <section class="page" id="clubs" aria-label="Things I’ve built">
+    <div class="bar"><span>Other projects</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Things I've built</h2>
+    <p>Smaller projects that didn't get their own spot on the desk.</p>
+    <h3 class="ruled">A robot that maps the field <span>School Robotics Club, VEX V5</span></h3>
+    <p>A friend and I started our school's robotics club, and it grew to over 50 people. I was co-captain and wrote the autonomous code, for the part of the match where nobody is driving.</p>
+    <p>I made a small SLAM system for it. That means the robot builds a map and works out where it is on the map at the same time. It tracked the field and the game pieces live, on the V5 Brain, which is the little computer on the robot.</p>
+    <figure style="--r:0.750">
+      <img loading="lazy" src="images/robotics.webp" width="1080" height="1440" alt="Students watching a robot beside blue and red rings on the VEX field">
+      <figcaption>Match day</figcaption>
+    </figure>
+    <p>We won a regional competition and got to the Irish national championship.</p>
+    <h3 class="ruled">A neural network from scratch <span>Made in the Walton Club, Trinity College Dublin, 2025</span></h3>
+    <p>A teammate and I built a neural network that turns photos of handwriting into text. We didn't use any machine learning libraries, so we had to write all the training maths ourselves.</p>
+  </section>
+  <section class="page" id="basketball" aria-label="Basketball">
+    <div class="bar"><span>Playing &amp; coaching</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Basketball</h2>
+    <p>I've been playing since 2019.</p>
+    <p>I've also been an assistant coach with Blackrock Flyers, a Special Olympics team in Dublin. We did a lot of two-on-two, working on dribbling, teamwork and making decisions quickly.</p>
+    <p>Training went from about 10 people to 20, and the team won Division 2 gold in the Eastern Region.</p>
+  </section>
+  <section class="page" id="contact" aria-label="Get in touch">
+    <div class="bar"><span>Alec Vysotski</span><a href="#room" aria-label="Close and return to room">×</a></div>
+    <h2>Get in touch</h2>
+    <div class="directory">
+        <a href="mailto:alexandervysotski2007@gmail.com">alexandervysotski2007@gmail.com ↗</a>
+        <a href="https://www.linkedin.com/in/alec-vysotski-223b5a271/">LinkedIn ↗</a>
+        <a href="https://github.com/alec-vysotski">GitHub ↗</a>
+        </div>
+  </section>
+</div>
+<dialog aria-label="Room details"></dialog>
 </body>
 </html>

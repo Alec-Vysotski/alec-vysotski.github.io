@@ -1,0 +1,6 @@
+node_modules/
+.codex/
+studio-previews/
+# Originals hold GPS locations. Only images/ is meant to be public.
+photos/
+photos.png

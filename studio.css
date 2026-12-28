@@ -1,0 +1,631 @@
+body {
+  background: #211b38;
+  color: #fff8de;
+  overflow-x: clip;
+}
+main,
+#studio,
+main:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#studio {
+  touch-action: pan-y;
+}
+main:after {
+  content: '';
+  background: linear-gradient(#120e28b3, transparent 19%, transparent 78%, #10091dcc);
+  pointer-events: none;
+}
+header,
+h1,
+.pins,
+.guide,
+.fallback {
+  position: absolute;
+  z-index: 1;
+}
+header {
+  left: 4%;
+  width: 92%;
+  max-width: none;
+  border: 0;
+  height: 88px;
+}
+header a:hover {
+  color: #ffdb91;
+}
+nav a:last-child {
+  background: #fff6dc;
+  color: #261831;
+}
+.identity {
+  position: absolute;
+  z-index: 1;
+  top: 29px;
+  left: calc(4% + 80px);
+  text-shadow: 0 2px 5px #201631;
+}
+.identity h1 {
+  position: static;
+  font-size: 26px;
+}
+.identity p {
+  font:
+    600 15px Manrope,
+    sans-serif;
+  margin-top: 5px;
+}
+.pins {
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.ready .pins {
+  display: block;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: #fff5dc;
+  color: #291936;
+  box-shadow: 0 4px 10px #190f264d;
+  font:
+    800 14px Manrope,
+    Arial;
+  border-radius: 10px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.pin:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 6px;
+}
+.pin svg {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--circle);
+  padding: 3px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pin:is(:hover, :focus-visible, .over) {
+  background: #ffdfa6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pin:is(:hover, :focus-visible, .over) {
+    translate: 0 -4px;
+  }
+  .pin:is(:hover, :focus-visible, .over) :is(g, .jaw) {
+    animation: var(--move) 0.42s;
+    transform-origin: center;
+  }
+  .jaw {
+    --move: grip;
+  }
+  .right {
+    --move: closeRight;
+  }
+  [href='#golf'] {
+    --move: wobble;
+  }
+  [href='#dublin'] {
+    --move: pop;
+  }
+  [href='#clubs'] {
+    --move: roll;
+  }
+  [href='#basketball'] {
+    --move: bounce;
+  }
+  [href='#me'] {
+    --move: wave;
+  }
+  @keyframes grip {
+    50% {
+      transform: translateX(2px);
+    }
+  }
+  @keyframes closeRight {
+    50% {
+      transform: translateX(-2px);
+    }
+  }
+  @keyframes wobble {
+    30% {
+      transform: rotate(15deg);
+    }
+    70% {
+      transform: rotate(-15deg);
+    }
+  }
+  @keyframes pop {
+    50% {
+      transform: translateY(-2px) scale(1.1);
+    }
+  }
+  @keyframes roll {
+    60% {
+      transform: translateX(3px);
+    }
+  }
+  @keyframes bounce {
+    45% {
+      transform: translateY(-3px);
+    }
+    80% {
+      transform: scaleY(0.85);
+    }
+  }
+  @keyframes wave {
+    30% {
+      transform: rotate(22deg);
+    }
+    70% {
+      transform: rotate(-12deg);
+    }
+  }
+}
+.guide,
+.fallback {
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  text-align: center;
+  text-shadow: 0 1px 4px #100824;
+  width: 94%;
+}
+.guide,
+.ready .fallback,
+.guide span {
+  display: none;
+}
+.ready .guide {
+  display: block;
+}
+.guide {
+  pointer-events: none;
+  bottom: 2%;
+}
+@media (min-aspect-ratio: 1/1) {
+  .guide {
+    left: auto;
+    right: 3%;
+    width: 43%;
+    transform: none;
+    text-align: right;
+  }
+}
+body:not(.ready) main {
+  background:
+    linear-gradient(#19102973, #191029ed),
+    url(images/studio-preview.png) center/cover;
+}
+body:not(.ready) canvas {
+  visibility: hidden;
+}
+body:has(dialog[open]) :is(.pins, header, .identity, .guide, .skip) {
+  visibility: hidden;
+}
+dialog {
+  width: min(530px, 40vw);
+  box-shadow: -20px 0 60px #110a2933;
+}
+dialog::backdrop {
+  background: transparent;
+}
+.page {
+  color: var(--ink);
+  width: 100%;
+  padding-inline: clamp(18px, 2.5vw, 36px);
+}
+#play-simulation {
+  border: 0;
+  border-radius: 24px;
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  padding: 12px 18px;
+  font:
+    bold 16px Manrope,
+    sans-serif;
+  margin-bottom: 16px;
+}
+.steps a:last-child {
+  background: transparent;
+  color: var(--accent);
+}
+.steps a:last-child:hover {
+  background: var(--accent);
+  color: white;
+}
+body:has(dialog[open]) main:after {
+  display: none;
+}
+.guide span:first-child {
+  display: inline;
+}
+@media (hover: none), (pointer: coarse) {
+  .guide span:first-child {
+    display: none;
+  }
+  .guide span:last-child {
+    display: inline;
+  }
+}
+@font-face {
+  font-family: Caveat;
+  src: url(caveat.woff2);
+  font-display: swap;
+}
+.wallpaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.objects {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  isolation: isolate;
+}
+.objects button {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.objects button:focus-visible {
+  outline: 3px dashed #fff7cc;
+  outline-offset: 1px;
+  border-radius: 12px;
+}
+.story-note {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(-2deg);
+  background: #fff2cd;
+  color: #292033;
+  box-shadow: 1px 5px 17px #16092b55;
+  width: min(232px, 80vw);
+  padding: 14px 16px;
+  font:
+    700 21px/1.08 Caveat,
+    cursive;
+}
+.story-note:before {
+  content: '';
+  position: absolute;
+  background: #e6b986cc;
+  top: -7px;
+  left: 32%;
+  width: 35%;
+  height: 17px;
+  transform: rotate(4deg);
+}
+.story-note.shown {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .story-note {
+    transition: opacity 0.12s;
+  }
+}
+body:has(dialog[open]) :is(.story-note, .objects) {
+  display: none;
+}
+@media (max-width: 799px) {
+  dialog {
+    inset: 40dvh 0 0;
+    width: 100%;
+    height: 60dvh;
+    border-radius: 22px 22px 0 0;
+  }
+  header {
+    height: 66px;
+  }
+  h1 {
+    top: 55px;
+    font-size: 12px;
+  }
+  .guide {
+    font-size: 14px;
+  }
+  .pin {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: slide 0.4s ease both 0.3s;
+  }
+  .pin {
+    transition:
+      background 0.2s,
+      translate 0.2s;
+  }
+}
+
+main {
+  position: relative;
+  height: 100dvh;
+  overflow: clip;
+}
+#pages:target > .page:not(#directory) {
+  display: block;
+  position: relative;
+  inset: auto;
+  box-shadow: none;
+  overflow: visible;
+  min-height: 0;
+  padding: 36px max(5%, (100% - 800px)/2);
+}
+#pages .bar {
+  position: static;
+}
+#pages .bar a {
+  display: none;
+}
+/* Fade into the page colour, so the room never shows through the text. */
+dialog {
+  --page: #fff7e5;
+}
+dialog:has(#research) {
+  --page: #edf5fc;
+}
+dialog:has(#golf) {
+  --page: #e7f0db;
+}
+dialog:has(#dublin) {
+  --page: #efe7fd;
+}
+dialog.more:after {
+  content: '';
+  display: block;
+  position: sticky;
+  bottom: 0;
+  height: 55px;
+  margin-top: -55px;
+  background: linear-gradient(transparent, var(--page));
+  pointer-events: none;
+}
+.guide:after {
+  content: '↓';
+  display: inline-block;
+  margin-left: 9px;
+  color: #94ffde;
+  font-size: 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide:after {
+    animation: down 1.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes down {
+  to {
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 799px) {
+  .identity {
+    top: 68px;
+    left: 4%;
+  }
+  .identity p {
+    font-size: 14px;
+  }
+  .guide {
+    padding: 0 16px;
+  }
+}
+
+.story-note img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  margin-bottom: 9px;
+}
+.story-note ul {
+  padding-left: 22px;
+  margin: 9px 0 0;
+  list-style: '♪  ';
+}
+.story-note li + li {
+  margin-top: 6px;
+}
+figure video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+body:has(#pages:target) main {
+  display: none;
+}
+#pages:not(:target) .plain-nav {
+  display: none;
+}
+.plain-nav {
+  justify-content: space-between;
+  padding: 14px max(5%, (100% - 800px)/2);
+  font:
+    800 15px Manrope,
+    Arial;
+}
+.plain-nav a {
+  text-decoration: none;
+}
+.skip {
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 3;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px 17px;
+  border-radius: 30px;
+  font:
+    800 14px Manrope,
+    Arial;
+  text-decoration: none;
+  box-shadow: 0 3px 12px #190f2644;
+}
+.skip:hover {
+  background: #ffdfa6;
+}
+@media (max-aspect-ratio: 1/1) {
+  .skip {
+    font-size: 13px;
+    padding: 9px 14px;
+  }
+  .fallback {
+    bottom: 16%;
+  }
+}
+
+header,
+.identity {
+  pointer-events: none;
+}
+header a {
+  pointer-events: auto;
+}
+@media (min-width: 680px) and (max-width: 799px) {
+  .identity {
+    top: 10px;
+    left: calc(4% + 74px);
+  }
+  .identity h1 {
+    font-size: 22px;
+  }
+  .identity p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .guide {
+    font-size: 13px;
+    padding: 0 6px;
+    text-wrap: balance;
+  }
+  .guide:after {
+    font-size: 17px;
+  }
+}
+.objects {
+  z-index: 1;
+}
+header,
+.identity,
+.pins,
+.guide {
+  z-index: 2;
+}
+
+/* Tact AI: the bug */
+.diff {
+  margin: 16px 0;
+  padding: 13px 14px;
+  overflow-x: auto;
+  background: #172238;
+  color: #d5e3f5;
+  border-radius: 8px;
+  font:
+    14px/1.7 monospace;
+  overflow-wrap: normal;
+}
+.diff span,
+.diff b {
+  font-weight: normal;
+}
+.diff span {
+  color: #ffab98;
+}
+.diff b {
+  color: #8df0c6;
+}
+.bars {
+  margin: 20px 0;
+}
+.bars div {
+  display: grid;
+  grid-template-columns: 7.2em 1fr 2em;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 15px;
+}
+.bars div:before {
+  content: '';
+  order: 1;
+  height: 16px;
+  background: linear-gradient(90deg, var(--accent) calc(var(--n) * 2%), #cfdeed 0);
+}
+.bars strong {
+  order: 2;
+  text-align: right;
+}
+.bars small {
+  display: block;
+  margin-top: 6px;
+}
+.guide {
+  font-family: Manrope, Arial;
+  font-weight: 600;
+}
+/* Stack the skip button above the hint when there isn't room side by side. */
+@media (max-aspect-ratio: 1/1), (max-width: 1100px) {
+  .skip {
+    bottom: calc(2% + 40px);
+  }
+  .guide {
+    left: 50%;
+    right: auto;
+    width: 94%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+}
+/* Frames hug their photo, whatever its shape. --r is width / height. */
+figure[style*='--r'] {
+  width: min(96%, 48vh * var(--r) + 22px);
+}
+figure[style*='--r'] img {
+  max-height: none;
+}
+.minis figure[style*='--r'] {
+  width: auto;
+  min-width: 0;
+  flex: var(--r) 1 0;
+}
+/* Phones held sideways: keep the name clear of the labels. */
+@media (max-height: 480px) {
+  .identity {
+    top: 12px;
+  }
+  .identity p {
+    display: none;
+  }
+}
